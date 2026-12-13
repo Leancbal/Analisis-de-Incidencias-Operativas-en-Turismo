@@ -40,13 +40,13 @@ La limpieza se hizo en Power Query, en la consulta base `incidencias_turisticas`
 5. Eliminación de las filas sin fecha.
 6. Recorte de espacios en las columnas de texto, para que "Agencia A" y "Agencia A " no cuenten como valores distintos.
 
-*\[Pasos aplicados de `incidencias_turisticas`\](`Archivos/PowerQuery/Transform_tabla.``p``n``g`)*
+![Pasos aplicados de `incidencias_turisticas`](Archivos/PowerQuery/Transform_tabla.png)
 
 ## Del CSV plano al modelo en estrella
 
 El CSV es una tabla plana de 287 filas en la que cada fila repite el texto de agencia, proveedor, servicio, tipo e impacto. Para filtrar y contar de forma coherente, se separó en una tabla de hechos y seis dimensiones.
 
-*\[Dependencias de las consultas (todas las tablas parten de `incidencias_turisticas`, que tiene la carga deshabilitada)\](`Archivos/PowerQuery/Dependencias.png`)*
+![Dependencias de las consultas (todas las tablas parten de `incidencias_turisticas`, que tiene la carga deshabilitada)](Archivos/PowerQuery/Dependencias.png)
 
 1. **Dimensiones por referencia.** Cada dimensión (agencia, proveedor, servicio, tipo de incidente e impacto) es una consulta que parte de la base. Se conserva solo su columna de texto, se quitan los duplicados y se agrega una columna de índice desde 1 que funciona como pk (`id_agencia`, `id_proveedor`, `id_servicio`, `id_tipo_incidente`, `id_impacto`).
 2. **Tabla de hechos.** También parte de la base. Para cada dimensión se usa Combinar consultas (unión por el texto, izquierda externa), se expande solo el ID y se elimina la columna de texto. La tabla queda con los datos propios de cada incidencia y las cinco claves.
@@ -68,11 +68,11 @@ Verificación: ninguna fila de hechos quedó sin clave y cada dimensión tiene v
 | `dim_impacto` | 3 | `id_impacto` |
 | `dim_calendario` | 126 | `fecha` |
 
-*\[Transformación de una dimensión (`dim_tipo_incidente`)\](`Archivos/PowerQuery/Transform_dim.png`)*
+![Transformación de una dimensión (`dim_tipo_incidente`)](Archivos/PowerQuery/Transform_dim.png)
 
-*\[Transformación de la tabla de hechos\](`Archivos/PowerQuery/Transform_hechos.png`)*
+![Transformación de la tabla de hechos](Archivos/PowerQuery/Transform_hechos.png)
 
-*\[Transformación de calendario\](`Archivos/PowerQuery/Transform_calendar.png`)*
+![Transformación de calendario](Archivos/PowerQuery/Transform_calendar.png)
 
 ## Modelo de datos
 
@@ -82,7 +82,7 @@ Modelo en estrella: una tabla de hechos (`hechos_incidencias`) conectada a seis 
 - **Claves:** cada dimensión tiene un ID único (`id_agencia`, `id_proveedor`, etc.), excepto calendario que se relaciona por `fecha`.
 - **Medidas:** agrupadas en la tabla `_Medidas`.
 
-*\[Vista de modelo con las relaciones\](`Archivos/PowerQuery/Modelado_de_datos.png`)*
+![Vista de modelo con las relaciones](Archivos/PowerQuery/Modelado_de_datos.png)
 
 ## Medidas DAX
 
@@ -98,14 +98,14 @@ Modelo en estrella: una tabla de hechos (`hechos_incidencias`) conectada a seis 
 ## Hallazgos principales
 
 - **Tipos:** la cancelación es el tipo más frecuente (146 registros, 50,9 %), seguida por modificación (75), informativo (47) y queja (19). Cancelaciones y modificaciones suman el 77 % del total.\
-*\[Tipos de incidencias\](`Archivos/Graficos/``T``i``p``os``.``p``n``g`)*
+![Tipos de incidencias](Archivos/Graficos/Tipos.png)
 - **Servicios y proveedores:** los tres servicios con más registros son trekkings; "Trek Laguna de Los Tres SIB" lidera con 48. El proveedor con más incidencias es P-010 (45), pero entre las de alto impacto (43), el que más aparece es P-001 (6 casos contra 4 de P-010).\
-*\[Servicios y proveedores\](`Archivos/Graficos/``Servis_y_Proveed``.``png`)*\
-*\[Top proveedor con alto impacto\](`Archivos/Graficos/*`*`P``r``o``veedo``r_a``l``t``o``_``i``m``pacto``.png`)*
+![Servicios y proveedores](Archivos/Graficos/Servis_y_Proveed.png)\
+![Top proveedor con alto impacto](Archivos/Graficos/Proveedor_alto_impacto.png)
 - **Períodos:** los picos son enero (64) y marzo (63). Enero, febrero y marzo concentran el 61 % de los registros.\
-*\[Periodos\](`Archivos/Graficos/``P``e``riodo``s.p``ng`)*
+![Periodos](Archivos/Graficos/Periodos.png)
 - **Impacto:** Bajo 125 (43,6 %), Medio 119 (41,5 %) y Alto 43 (15,0 %).\
-*\[Impacto\](`Archivos/Graficos/``I``m``pac``to.p``ng`)*
+[Impacto](Archivos/Graficos/Impacto.png)
 
 ## Decisiones y limitaciones
 
