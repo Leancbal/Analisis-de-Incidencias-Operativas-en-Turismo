@@ -6,7 +6,7 @@
 
 Proyecto de análisis de datos que transforma la bitácora de incidencias operativas de una agencia receptiva en información útil para los equipos de **Operaciones y Reservas**: qué incidencias son más frecuentes, qué servicios y proveedores las concentran, en qué períodos ocurren y qué impacto tienen. Es un análisis descriptivo y exploratorio, guiado por la metodología CRISP-DM.
 
-[Dashboard final](Archivos/Dashboard_final.jpg)
+![Dashboard final](Archivos/Dashboard_final.jpg)
 
 ## Preguntas de negocio
 
