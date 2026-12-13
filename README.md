@@ -154,4 +154,4 @@ Usé un asistente de IA (Claude) como apoyo para revisar el modelado, corregir y
 
 ## Autor
 
-Leandro Elias Cabral - *\<https://www.linkedin.com/in/leancbal/>\*
+Leandro Elias Cabral - *https://www.linkedin.com/in/leancbal/*
