@@ -105,7 +105,7 @@ Modelo en estrella: una tabla de hechos (`hechos_incidencias`) conectada a seis 
 - **Períodos:** los picos son enero (64) y marzo (63). Enero, febrero y marzo concentran el 61 % de los registros.\
 ![Periodos](Archivos/Graficos/Periodos.png)
 - **Impacto:** Bajo 125 (43,6 %), Medio 119 (41,5 %) y Alto 43 (15,0 %).\
-[Impacto](Archivos/Graficos/Impacto.png)
+![Impacto](Archivos/Graficos/Impacto.png)
 
 ## Decisiones y limitaciones
 
@@ -154,4 +154,4 @@ Usé un asistente de IA (Claude) como apoyo para revisar el modelado, corregir y
 
 ## Autor
 
-Leandro Elias Cabral - *\[<https://www.linkedin.com/in/leancbal/>\]*
+Leandro Elias Cabral - *\<https://www.linkedin.com/in/leancbal/>\*
